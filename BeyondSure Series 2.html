@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BeyondSure — Series 2 · Homeowners & Auto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="posts2/p1-linkedin.jsx"></script>
+<script type="text/babel" src="posts2/p2-instagram.jsx"></script>
+<script type="text/babel" src="posts2/p3-youtube.jsx"></script>
+<script type="text/babel" src="posts2/p4-twitter.jsx"></script>
+<script type="text/babel" src="posts2/p5-tiktok.jsx"></script>
+
+<script type="text/babel">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="intro" title="BeyondSure · Series 2 — Homeowners & Auto" subtitle="Picked from the guide for highest viewer-retention: each post starts with a curiosity gap and ends with one concrete ask of the viewer.">
+        <DCArtboard id="about" label="The creative brief" width={1000} height={640}>
+          <div style={{
+            padding: 60, fontFamily: 'Inter, sans-serif',
+            background: '#F4EEE4', color: '#0B1D2E', height: '100%', boxSizing: 'border-box',
+            display: 'flex', flexDirection: 'column', gap: 20,
+          }}>
+            <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 12, letterSpacing: 2, textTransform: 'uppercase', opacity: 0.6 }}>
+              Series 2 · Notes for review
+            </div>
+            <h1 style={{ fontFamily: 'Instrument Serif, serif', fontSize: 52, lineHeight: 1, margin: 0, fontWeight: 400, letterSpacing: -1 }}>
+              Dynamic. Story-led. One takeaway each.
+            </h1>
+            <div style={{ fontSize: 15, lineHeight: 1.5, opacity: 0.8 }}>
+              Series 1 explained ideas. Series 2 <b>dramatizes</b> them. Every post now leads with a viewer-friendly number or object (sofa, clock, shield) so the thumb stops before the brain catches up.
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18, fontSize: 14, marginTop: 10 }}>
+              {[
+                ['01 · LinkedIn', 'The 16 Perils grid + the missing 17th. Visual demonstrates exclusion before words do.'],
+                ['02 · Instagram', 'Carousel tracks one sofa across 5 slides. Same object, two cheques, 8× gap.'],
+                ['03 · YouTube', 'Split-screen: a dripping pipe timeline vs. the "Sudden & Accidental" clause.'],
+                ['04 · X/Twitter', 'Comparator infographic — Collision vs Comprehensive, with the swap glyph between.'],
+                ['05 · TikTok/Reels', 'Vertical story: dog bite → sued → garnished wages → liability shield.'],
+              ].map(([t, d]) => (
+                <div key={t} style={{ borderLeft: '2px solid #E8A33D', paddingLeft: 14 }}>
+                  <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, letterSpacing: 1.5, opacity: 0.6 }}>{t}</div>
+                  <div style={{ fontSize: 14, marginTop: 4, lineHeight: 1.45 }}>{d}</div>
+                </div>
+              ))}
+            </div>
+            <div style={{ marginTop: 'auto', fontSize: 13, opacity: 0.65, borderTop: '1px solid rgba(11,29,46,0.15)', paddingTop: 14, lineHeight: 1.5 }}>
+              Palette + brand locked to Series 1 for continuity — same navy/cream/amber, same BeyondSure masthead. Open any card's ⤢ to preview at native pixel size. Series 1 lives in "Meridian Social Posts.html" (unchanged).
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="s2p1" title="01 · LinkedIn — The Exclusion Trap" subtitle="1200×1200 · A visual 4×4 grid of the 16 covered perils — plus the dashed 17th that walks right through. Teaches the 'Sudden & Accidental' rule without naming it first.">
+        <DCArtboard id="s2-li" label="LinkedIn single" width={1200} height={1200}>
+          <S2_Post1_LinkedIn />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="s2p2" title="02 · Instagram — The 10-Year-Old Sofa" subtitle="1080×1350 · 5-slide carousel · one recurring object, two cheques, 8× payout gap. ACV vs Replacement Cost made physical.">
+        <DCArtboard id="s2-ig-1" label="S1 · hook" width={1080} height={1350}><S2_Post2_S1 /></DCArtboard>
+        <DCArtboard id="s2-ig-2" label="S2 · setup" width={1080} height={1350}><S2_Post2_S2 /></DCArtboard>
+        <DCArtboard id="s2-ig-3" label="S3 · ACV" width={1080} height={1350}><S2_Post2_S3 /></DCArtboard>
+        <DCArtboard id="s2-ig-4" label="S4 · RC" width={1080} height={1350}><S2_Post2_S4 /></DCArtboard>
+        <DCArtboard id="s2-ig-5" label="S5 · payoff + CTA" width={1080} height={1350}><S2_Post2_S5 /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="s2p3" title="03 · YouTube — Six Months. Zero Rupees." subtitle="1280×720 · Split-screen thumbnail: a drip timeline + the clause that voids the claim. High curiosity-gap.">
+        <DCArtboard id="s2-yt" label="Thumbnail" width={1280} height={720}>
+          <S2_Post3_YouTube />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="s2p4" title="04 · X/Twitter — The Deductible Swap" subtitle="1600×900 · Comparator card with a visual 'swap' glyph between Collision and Comprehensive. Dense, credible, pinnable.">
+        <DCArtboard id="s2-x" label="X / Twitter" width={1600} height={900}>
+          <S2_Post4_Twitter />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="s2p5" title="05 · TikTok / Reels — The ₹3L Shield" subtitle="1080×1920 · Vertical narrative: dog bite → hospital → lawsuit → garnished salary → liability saves the future. Number-led hook for thumbs.">
+        <DCArtboard id="s2-tt" label="Reels / TikTok" width={1080} height={1920}>
+          <S2_Post5_TikTok />
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

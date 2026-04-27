@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BeyondSure — Series 3 · 5 Motor-Insurance Misconceptions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>html,body{margin:0;padding:0;font-family:'Inter',sans-serif;}</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="posts3/p1-linkedin.jsx"></script>
+<script type="text/babel" src="posts3/p2-instagram.jsx"></script>
+<script type="text/babel" src="posts3/p3-youtube.jsx"></script>
+<script type="text/babel" src="posts3/p4-twitter.jsx"></script>
+<script type="text/babel" src="posts3/p5-tiktok.jsx"></script>
+<script type="text/babel">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="intro" title="BeyondSure · Series 3 — 5 Motor-Insurance Misconceptions" subtitle="One misconception per post. Each exposes the gap between what policyholders assume and what insurers actually pay.">
+        <DCArtboard id="about" label="Series overview" width={960} height={560}>
+          <div style={{ padding: 56, background: '#F4EEE4', color: '#0B1D2E', height: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 12, letterSpacing: 2, opacity: 0.6, textTransform: 'uppercase' }}>Series 3 · creative brief</div>
+            <h1 style={{ fontFamily: 'Instrument Serif, serif', fontSize: 48, lineHeight: 1, margin: 0, fontWeight: 400, letterSpacing: -1 }}>Assumption → reality, in 5 hooks.</h1>
+            <div style={{ fontSize: 15, opacity: 0.8, lineHeight: 1.5 }}>
+              Each post leads with the assumption viewers already hold, then breaks it with one number, object, or decision frame. Same BeyondSure palette and system.
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginTop: 10 }}>
+              {[
+                ['01 · LinkedIn', '"Comprehensive" ≠ full protection. The 30–50% depreciation gap.'],
+                ['02 · Instagram', '5-slide NCB math story: an ₹8K scratch costs ₹46K+ over 3 renewals.'],
+                ['03 · YouTube', 'Cashless vs Reimbursement on the same ₹1L repair — two very different cheques.'],
+                ['04 · X/Twitter', 'Old car + TP only? 2×2 loss-affordability matrix.'],
+                ['05 · TikTok/Reels', 'NCB as a weapon, not a trophy. One claim collapses the ladder.'],
+              ].map(([t, d]) => (
+                <div key={t} style={{ borderLeft: '2px solid #E8A33D', paddingLeft: 12 }}>
+                  <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, letterSpacing: 1.5, opacity: 0.6 }}>{t}</div>
+                  <div style={{ fontSize: 14, marginTop: 4, lineHeight: 1.4 }}>{d}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="s3p1" title="01 · LinkedIn — 'Comprehensive' isn't." subtitle="1200×1200 · Big-type editorial + the 30–50% depreciation shortfall most claimants discover at payout.">
+        <DCArtboard id="s3-li" label="LinkedIn" width={1200} height={1200}><S3_Post1_LinkedIn /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="s3p2" title="02 · Instagram — The ₹200 Trap" subtitle="1080×1350 · 5 slides · NCB math dramatized. Small claim today, four-year premium hangover.">
+        <DCArtboard id="s3-ig-1" label="S1 · hook" width={1080} height={1350}><S3_Post2_S1 /></DCArtboard>
+        <DCArtboard id="s3-ig-2" label="S2 · setup" width={1080} height={1350}><S3_Post2_S2 /></DCArtboard>
+        <DCArtboard id="s3-ig-3" label="S3 · reset" width={1080} height={1350}><S3_Post2_S3 /></DCArtboard>
+        <DCArtboard id="s3-ig-4" label="S4 · 3-yr cost" width={1080} height={1350}><S3_Post2_S4 /></DCArtboard>
+        <DCArtboard id="s3-ig-5" label="S5 · rule" width={1080} height={1350}><S3_Post2_S5 /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="s3p3" title="03 · YouTube — Not the Same Money" subtitle="1280×720 · Split-screen cashless vs reimbursement cheques on an identical ₹1L repair.">
+        <DCArtboard id="s3-yt" label="Thumbnail" width={1280} height={720}><S3_Post3_YouTube /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="s3p4" title="04 · X/Twitter — Old Car ≠ TP Only" subtitle="1600×900 · A 2×2 loss-affordability matrix. Car age is a distraction; utility is the real question.">
+        <DCArtboard id="s3-x" label="X / Twitter" width={1600} height={900}><S3_Post4_Twitter /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="s3p5" title="05 · TikTok / Reels — The NCB Ladder" subtitle="1080×1920 · Strategy beats emotion. One claim, and five years of ladder collapses to zero.">
+        <DCArtboard id="s3-tt" label="Reels / TikTok" width={1080} height={1920}><S3_Post5_TikTok /></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
